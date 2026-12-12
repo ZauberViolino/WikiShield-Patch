@@ -1,0 +1,8 @@
+{
+    "wikishield_script_tag": true,
+    "small_wiki": false,
+    "vandalism_noticeboard": "Wikipedia:当前的破坏",
+    "username_noticeboard": "Wikipedia:管理员布告板/不当用户名",
+    "page_protection_noticeboard": "Wikipedia:请求保护页面",
+    "pending_changes": false
+}
