@@ -1,0 +1,1 @@
+python _wiki/patch_wikishield_zh.py _wiki/upstream.js output.js
