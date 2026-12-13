@@ -51,6 +51,28 @@ def P(desc, old, new, count, regex=False):
 # --- Killswitch 与编辑摘要里的脚本链接 -------------------------------------
 KILLSWITCH_PAGE = "User:魔琴/vibe/WikiShield-Patch/Killswitch.json"
 SUMMARY_LINK_PAGE = "U:ZbVl/WSP"   # 摘要末尾 (WS) 链接指向的本地页面
+# --- 文件头注释（声明 + 魔改说明 + killswitch 页面）---------------------------
+HEADER_OLD = (
+    r'(?s)\A(\ufeff?\s*)/\*\s*Code is available at https://github\.com/LuniZunie/WikiShield-App'
+    r'.*?\*/'
+)
+HEADER_NEW = (
+    "\\g<1>/*\n"
+    "NOTICE: This is a MODIFIED version of WikiShield, patched for zh.wikipedia.org.\n"
+    "Modified by User:魔琴 (https://github.com/ZauberViolino/WikiShield-Patch).\n"
+    "It is NOT the official release; do not report its problems to the original author.\n"
+    "\n"
+    "Original code is available at https://github.com/LuniZunie/WikiShield-App\n"
+    "\n"
+    "--------------------\n"
+    "INTERFACE ADMINS\n"
+    "--------------------\n"
+    "\n"
+    "This patched version can be disabled via [[%s]]\n"
+    "\t> Set WikiShield.disabled to true\n"
+    "*/" % KILLSWITCH_PAGE
+)
+P("文件头注释（声明、魔改说明、killswitch）", HEADER_OLD, HEADER_NEW, 1, regex=True)
 
 P("killswitch 页面", '{_:"User:LuniZunie/JSON/Killswitch.json"}', '{_:"%s"}' % KILLSWITCH_PAGE, 1)
 P("killswitch 读取的站点",
@@ -195,6 +217,11 @@ P("RFPP 理由选项",
   '"Generic","Persistent vandalism","Disruptive editing","Edit warring","BLP violations","Sockpuppetry","Arbitration enforcement"],default:"Generic"',
   '"不指定","持续破坏","破坏性编辑","编辑战","生者传记问题","傀儡","仲裁执行"],default:"不指定"', 1)
 P("RFPP 期限", '["Temporary","Indefinite"],default:"Temporary"', '["临时","永久"],default:"临时"', 1)
+
+# --- 存储检查：把“移除无效警告类型”标记为预期内 --------------------------------
+P("存储检查：移除无效的警告类型不算异常",
+  r"this\.loadedLogger\.warn\((`Removing invalid (?:auto-report reason|favorite warning|favorite revert) \[ \$\{\w+\} \] from stored data\.`)\)",
+  r"this.loadedLogger.log(\1,!0)", 7, regex=True)
 
 # 留言 / 报告 / 欢迎
 P("发送留言", "`Message from ${e.api.username}: ${", "`来自${e.api.username}的留言：${", 2)
