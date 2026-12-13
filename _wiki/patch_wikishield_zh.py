@@ -223,6 +223,16 @@ P("存储检查：移除无效的警告类型不算异常",
   r"this\.loadedLogger\.warn\((`Removing invalid (?:auto-report reason|favorite warning|favorite revert) \[ \$\{\w+\} \] from stored data\.`)\)",
   r"this.loadedLogger.log(\1,!0)", 7, regex=True)
 
+# --- 存储编码：btoa/atob 只支持 Latin1，设置里一旦含中文就会抛
+#     "DOMException: String contains an invalid character"，导致设置永远存不上去。
+#     改为 UTF-8 安全的 base64；解码时若不是合法 UTF-8（旧数据），回退到原行为。
+P("存储编码：btoa 改为 UTF-8 安全",
+  'string:btoa(JSON.stringify(e))',
+  'string:btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),c=>String.fromCharCode(c)).join(""))', 1)
+P("存储解码：atob 改为 UTF-8 安全（兼容旧数据）",
+  'JSON.parse(atob(e.trim()||"e30="))',
+  'JSON.parse((s=>{try{return new TextDecoder("utf-8",{fatal:!0}).decode(Uint8Array.from(s,c=>c.charCodeAt(0)))}catch(_){return s}})(atob(e.trim()||"e30=")))', 1)
+
 # 留言 / 报告 / 欢迎
 P("发送留言", "`Message from ${e.api.username}: ${", "`来自${e.api.username}的留言：${", 2)
 P("举报用户", "`Reporting ", "`举报", 4)
