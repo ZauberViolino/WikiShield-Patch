@@ -1,4 +1,9 @@
 {
+    "_attribution": {
+      "author": "LuniZunie et al.",
+      "license": "MIT",
+      "source": "https://github.com/LuniZunie/WikiShield-App/blob/main/src/wikishield/lang/en.wikipedia.org/config.json"
+    },
     "wikishield_script_tag": false,
     "small_wiki": false,
     "vandalism_noticeboard": "Wikipedia:当前的破坏",
